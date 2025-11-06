@@ -1,0 +1,125 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Detalle del Usuario{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+    
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-800">Detalle del Usuario</h1>
+            <p class="text-gray-600 mt-1">Información completa de {{ user_obj.username }}</p>
+        </div>
+        <div class="flex space-x-2">
+            <a href="{% url 'users:list' %}" class="text-gray-600 hover:text-gray-800">
+                <i class="fas fa-arrow-left mr-2"></i>Volver
+            </a>
+        </div>
+    </div>
+    
+    <!-- User Info Card -->
+    <div class="bg-white rounded-xl shadow-lg p-8">
+        
+        <!-- User Header -->
+        <div class="flex items-center justify-between mb-6 pb-6 border-b">
+            <div class="flex items-center space-x-4">
+                <div class="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center">
+                    <span class="text-white font-bold text-3xl">{{ user_obj.username.0|upper }}</span>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">{{ user_obj.username }}</h2>
+                    <p class="text-gray-600">{{ user_obj.get_full_name }}</p>
+                </div>
+            </div>
+            <div class="flex space-x-2">
+                <a href="{% url 'users:edit' user_obj.pk %}" 
+                   class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition">
+                    <i class="fas fa-edit mr-2"></i>Editar
+                </a>
+                <a href="{% url 'users:delete' user_obj.pk %}" 
+                   class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition">
+                    <i class="fas fa-trash mr-2"></i>Eliminar
+                </a>
+            </div>
+        </div>
+        
+        <!-- User Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div>
+                <h3 class="text-sm font-semibold text-gray-600 uppercase mb-2">Email</h3>
+                <p class="text-lg text-gray-800">{{ user_obj.email }}</p>
+            </div>
+            
+            <div>
+                <h3 class="text-sm font-semibold text-gray-600 uppercase mb-2">Fecha de Registro</h3>
+                <p class="text-lg text-gray-800">{{ user_obj.date_joined|date:"d/m/Y H:i" }}</p>
+            </div>
+            
+            <div>
+                <h3 class="text-sm font-semibold text-gray-600 uppercase mb-2">Último Acceso</h3>
+                <p class="text-lg text-gray-800">
+                    {% if user_obj.last_login %}
+                        {{ user_obj.last_login|date:"d/m/Y H:i" }}
+                    {% else %}
+                        Nunca
+                    {% endif %}
+                </p>
+            </div>
+            
+            <div>
+                <h3 class="text-sm font-semibold text-gray-600 uppercase mb-2">Estado</h3>
+                <p>
+                    {% if user_obj.is_active %}
+                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
+                        <i class="fas fa-check-circle mr-1"></i>Activo
+                    </span>
+                    {% else %}
+                    <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-semibold">
+                        <i class="fas fa-times-circle mr-1"></i>Inactivo
+                    </span>
+                    {% endif %}
+                </p>
+            </div>
+            
+            <div>
+                <h3 class="text-sm font-semibold text-gray-600 uppercase mb-2">Rol</h3>
+                <p>
+                    {% if user_obj.is_superuser %}
+                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">
+                        <i class="fas fa-crown mr-1"></i>Administrador
+                    </span>
+                    {% elif user_obj.is_staff %}
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">
+                        <i class="fas fa-user-tie mr-1"></i>Staff
+                    </span>
+                    {% else %}
+                    <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-semibold">
+                        <i class="fas fa-user mr-1"></i>Usuario
+                    </span>
+                    {% endif %}
+                </p>
+            </div>
+            
+            <div>
+                <h3 class="text-sm font-semibold text-gray-600 uppercase mb-2">Teléfono</h3>
+                <p class="text-lg text-gray-800">{{ user_obj.profile.phone|default:"No especificado" }}</p>
+            </div>
+            
+            <div class="md:col-span-2">
+                <h3 class="text-sm font-semibold text-gray-600 uppercase mb-2">Dirección</h3>
+                <p class="text-lg text-gray-800">{{ user_obj.profile.address|default:"No especificado" }}</p>
+            </div>
+            
+            <div class="md:col-span-2">
+                <h3 class="text-sm font-semibold text-gray-600 uppercase mb-2">Biografía</h3>
+                <p class="text-lg text-gray-800">{{ user_obj.profile.bio|default:"No especificado" }}</p>
+            </div>
+            
+        </div>
+        
+    </div>
+    
+</div>
+{% endblock %}

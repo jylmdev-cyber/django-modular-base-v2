@@ -1,0 +1,47 @@
+# Django
+*.pyc
+*.pyo
+__pycache__/
+*.log
+*.pot
+*.mo
+db.sqlite3
+db.sqlite3-journal
+*.db
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Static and Media
+staticfiles/
+media/
+
+# Environment variables
+.env
+
+# Django stuff
+local_settings.py
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# pytest
+.pytest_cache/
